@@ -1,6 +1,9 @@
 # mcp-shipkit
 
-Production-ready MCP server starter kit. Scaffold, test, and publish MCP servers in minutes.
+[![npm version](https://img.shields.io/npm/v/mcp-shipkit.svg)](https://www.npmjs.com/package/mcp-shipkit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+**Building an MCP server? Skip the boilerplate.** Scaffold, test, and publish production-ready MCP servers in minutes.
 
 ## Features
 
@@ -10,27 +13,38 @@ Production-ready MCP server starter kit. Scaffold, test, and publish MCP servers
 - **Validation**: Check your MCP server before publishing
 - **Publish**: Build + publish to npm in one command
 
-## Install
-
-```bash
-npm install -g mcp-shipkit
-```
-
 ## Quick Start
 
 ```bash
-# Create a new MCP server
-mcp-shipkit create my-server
+npx mcp-shipkit create my-server
+```
 
-# Pick a template:
-#   basic        — Minimal MCP server with one example tool
-#   api-wrapper  — REST API wrapper with HTTP client
-#   database     — SQLite database connector
+Pick a template, and you get a working MCP server:
 
-cd my-server
-npm install
-npm run build
-npm start
+```
+Creating my-server (template: basic)
+
+Scaffolded 5 files
+  package.json
+  README.md
+  src/index.ts
+  src/tools/example.ts
+  tsconfig.json
+
+Success! Created my-server
+
+Next steps:
+
+  cd my-server
+  npm install
+  npm run build        — Compile TypeScript
+  npm start            — Start the MCP server
+```
+
+Or install globally:
+
+```bash
+npm install -g mcp-shipkit
 ```
 
 ## Templates
@@ -158,6 +172,13 @@ Add your server to `claude_desktop_config.json`:
   }
 }
 ```
+
+## Related Tools
+
+- **[RulesForge](https://github.com/Wittlesus/rulesforge)** — Auto-generate AI coding rules for any codebase
+- **[DepScope](https://github.com/Wittlesus/depscope)** — Check npm dependency health scores
+- **[ScopeGuard](https://github.com/Wittlesus/scopeguard)** — Prevent AI scope creep with session tracking
+- **[MyUru](https://github.com/Wittlesus/myuru)** — Orchestrate multiple AI agents working in parallel
 
 ## License
 
