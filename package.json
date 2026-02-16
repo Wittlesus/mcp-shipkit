@@ -1,0 +1,37 @@
+{
+  "name": "mcp-shipkit",
+  "version": "1.0.0",
+  "description": "Production-ready MCP server starter kit — scaffold, test, and publish MCP servers in minutes",
+  "main": "src/index.js",
+  "bin": {
+    "mcp-shipkit": "bin/mcp-shipkit.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "starter-kit",
+    "claude",
+    "ai-tools",
+    "typescript",
+    "developer-tools",
+    "scaffold",
+    "boilerplate"
+  ],
+  "author": "Wittlesus",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wittlesus/mcp-shipkit"
+  },
+  "homepage": "https://github.com/Wittlesus/mcp-shipkit",
+  "dependencies": {
+    "commander": "^13.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

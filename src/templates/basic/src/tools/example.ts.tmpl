@@ -1,0 +1,31 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+
+/**
+ * Registers the "hello" tool.
+ *
+ * This is a simple example tool that takes a name and returns a greeting.
+ * Use this as a starting point for building your own tools.
+ *
+ * To add more tools, create a new file in src/tools/ and register it
+ * in src/index.ts following this same pattern.
+ */
+export function registerHelloTool(server: McpServer) {
+  server.tool(
+    "hello",
+    "Say hello to someone. A simple example tool to get you started.",
+    {
+      name: z.string().describe("The name to greet"),
+    },
+    async ({ name }) => {
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Hello, ${name}! Welcome to {{name}}.`,
+          },
+        ],
+      };
+    }
+  );
+}

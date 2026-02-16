@@ -1,0 +1,49 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import { ApiClient } from "../lib/api-client.js";
+
+const client = new ApiClient();
+
+/**
+ * Register API wrapper tools.
+ *
+ * - list_items: fetches all items from the API
+ * - get_item: fetches a single item by ID
+ */
+export function registerApiTools(server: McpServer) {
+  server.tool(
+    "list_items",
+    "List all items from the {{name}} API",
+    {},
+    async () => {
+      const items = await client.get("/items");
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(items, null, 2),
+          },
+        ],
+      };
+    }
+  );
+
+  server.tool(
+    "get_item",
+    "Get a single item by ID from the {{name}} API",
+    {
+      id: z.string().describe("The item ID to fetch"),
+    },
+    async ({ id }) => {
+      const item = await client.get(`/items/${id}`);
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(item, null, 2),
+          },
+        ],
+      };
+    }
+  );
+}

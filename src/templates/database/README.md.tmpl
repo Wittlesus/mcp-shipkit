@@ -1,0 +1,82 @@
+# {{name}}
+
+{{description}}
+
+An MCP (Model Context Protocol) server that connects to a SQLite database, built with [mcp-shipkit](https://github.com/AiCEG/mcp-shipkit).
+
+## Quick Start
+
+```bash
+# Install dependencies
+npm install
+
+# Build the project
+npm run build
+
+# Start the server
+npm start
+```
+
+## Development
+
+```bash
+# Watch for changes and rebuild
+npm run dev
+```
+
+## Configuration
+
+| Variable        | Description                           | Default     |
+|-----------------|---------------------------------------|-------------|
+| `DATABASE_PATH` | Path to the SQLite database file      | `./data.db` |
+
+## Available Tools
+
+### query
+
+Execute a read-only SQL query (SELECT statements only).
+
+**Input:**
+- `sql` (string, required) — The SQL query to execute
+
+### list_tables
+
+List all tables in the database.
+
+## Adding More Tools
+
+1. Add new tool registrations in `src/tools/query.ts`
+2. Use `getDb()` from `src/lib/db.ts` for database access
+3. Rebuild with `npm run build`
+
+## Using with Claude Desktop
+
+Add this to your Claude Desktop config (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "{{name}}": {
+      "command": "node",
+      "args": ["/absolute/path/to/{{name}}/dist/index.js"],
+      "env": {
+        "DATABASE_PATH": "/path/to/your/database.db"
+      }
+    }
+  }
+}
+```
+
+## Publishing
+
+```bash
+# Dry run to check what will be published
+npx mcp-shipkit publish --dry-run
+
+# Publish to npm
+npx mcp-shipkit publish
+```
+
+## License
+
+MIT (c) {{year}} {{author}}

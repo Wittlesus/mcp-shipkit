@@ -1,0 +1,97 @@
+# {{name}}
+
+{{description}}
+
+An MCP (Model Context Protocol) server built with [mcp-shipkit](https://github.com/AiCEG/mcp-shipkit).
+
+## Quick Start
+
+```bash
+# Install dependencies
+npm install
+
+# Build the project
+npm run build
+
+# Start the server
+npm start
+```
+
+## Development
+
+```bash
+# Watch for changes and rebuild
+npm run dev
+```
+
+## Available Tools
+
+### hello
+
+Say hello to someone.
+
+**Input:**
+- `name` (string, required) — The name to greet
+
+**Output:** A text greeting
+
+## Adding More Tools
+
+1. Create a new file in `src/tools/` (e.g. `src/tools/my-tool.ts`):
+
+```typescript
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+
+export function registerMyTool(server: McpServer) {
+  server.tool(
+    "my-tool",
+    "Description of what the tool does",
+    {
+      param: z.string().describe("Parameter description"),
+    },
+    async ({ param }) => {
+      return {
+        content: [{ type: "text", text: `Result: ${param}` }],
+      };
+    }
+  );
+}
+```
+
+2. Register it in `src/index.ts`:
+
+```typescript
+import { registerMyTool } from "./tools/my-tool.js";
+
+registerMyTool(server);
+```
+
+## Using with Claude Desktop
+
+Add this to your Claude Desktop config (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "{{name}}": {
+      "command": "node",
+      "args": ["/absolute/path/to/{{name}}/dist/index.js"]
+    }
+  }
+}
+```
+
+## Publishing
+
+```bash
+# Dry run to check what will be published
+npx mcp-shipkit publish --dry-run
+
+# Publish to npm
+npx mcp-shipkit publish
+```
+
+## License
+
+MIT (c) {{year}} {{author}}

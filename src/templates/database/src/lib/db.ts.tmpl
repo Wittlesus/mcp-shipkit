@@ -1,0 +1,32 @@
+import Database from "better-sqlite3";
+
+/**
+ * Database connection wrapper for {{name}}.
+ *
+ * Configuration via environment variable:
+ *   DATABASE_PATH — Path to the SQLite database file (default: ./data.db)
+ */
+
+let _db: Database.Database | null = null;
+
+/**
+ * Get (or create) the database connection singleton.
+ */
+export function getDb(): Database.Database {
+  if (!_db) {
+    const dbPath = process.env.DATABASE_PATH || "./data.db";
+    _db = new Database(dbPath);
+    _db.pragma("journal_mode = WAL");
+  }
+  return _db;
+}
+
+/**
+ * Close the database connection if open.
+ */
+export function closeDb(): void {
+  if (_db) {
+    _db.close();
+    _db = null;
+  }
+}

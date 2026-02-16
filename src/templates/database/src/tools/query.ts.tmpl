@@ -1,0 +1,76 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import { getDb } from "../lib/db.js";
+
+/**
+ * Register database query tools.
+ *
+ * - query: execute a read-only SQL query (SELECT only)
+ * - list_tables: list all tables in the database
+ */
+export function registerQueryTools(server: McpServer) {
+  server.tool(
+    "query",
+    "Execute a read-only SQL query against the {{name}} database (SELECT only)",
+    {
+      sql: z.string().describe("SQL query to execute (SELECT statements only)"),
+    },
+    async ({ sql }) => {
+      // Reject non-SELECT statements
+      const trimmed = sql.trim().toUpperCase();
+      if (!trimmed.startsWith("SELECT")) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: "Error: Only SELECT queries are allowed. This tool is read-only.",
+            },
+          ],
+          isError: true,
+        };
+      }
+
+      const db = getDb();
+      try {
+        const rows = db.prepare(sql).all();
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(rows, null, 2),
+            },
+          ],
+        };
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : String(err);
+        return {
+          content: [{ type: "text", text: `Query error: ${message}` }],
+          isError: true,
+        };
+      }
+    }
+  );
+
+  server.tool(
+    "list_tables",
+    "List all tables in the {{name}} database",
+    {},
+    async () => {
+      const db = getDb();
+      const tables = db
+        .prepare(
+          "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"
+        )
+        .all();
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(tables, null, 2),
+          },
+        ],
+      };
+    }
+  );
+}
